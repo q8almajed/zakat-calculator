@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>حاسبة دعم اشتراكات نقابة العاملين في بيت الزكاة</title>
+<style>
+body{font-family:Arial,sans-serif;max-width:800px;margin:30px auto;padding:20px}
+.card{border:1px solid #ccc;border-radius:10px;padding:15px;margin-bottom:15px}
+input,select,button{padding:8px;margin:5px;width:220px}
+.result{font-weight:bold;font-size:18px;margin-top:10px}
+</style>
+</head>
+<body>
+<h1>حاسبة دعم اشتراكات نقابة العاملين في بيت الزكاة</h1>
+
+<div class="card">
+<h3>اشتراك beIN SPORTS</h3>
+<input type="number" id="bein" placeholder="قيمة الاشتراك بالدينار">
+<div class="result" id="beinResult"></div>
+</div>
+
+<div class="card">
+<h3>اشتراك الأندية الصحية</h3>
+<input type="number" id="gym" placeholder="قيمة الاشتراك بالدينار">
+<select id="gymPeriod">
+<option value="3">3 أشهر</option>
+<option value="6">6 أشهر</option>
+<option value="12">سنة</option>
+</select>
+<div class="result" id="gymResult"></div>
+</div>
+
+<div class="card">
+<h3>مطاعم الوجبات الصحية</h3>
+<input type="number" id="meal" placeholder="قيمة الاشتراك بالدينار">
+<div class="result" id="mealResult"></div>
+</div>
+
+<button onclick="calc()">احتساب الدعم</button>
+
+<script>
+function calc(){
+let bein=parseFloat(document.getElementById('bein').value)||0;
+let beinSupport=Math.min(bein*0.30,30);
+document.getElementById('beinResult').innerHTML=
+"الدعم: "+beinSupport.toFixed(3)+" د.ك | المستفيد يدفع: "+(bein-beinSupport).toFixed(3)+" د.ك";
+
+let gym=parseFloat(document.getElementById('gym').value)||0;
+let period=document.getElementById('gymPeriod').value;
+let rate=0;
+if(period=="3") rate=0.25;
+if(period=="6") rate=0.15;
+if(period=="12") rate=0.10;
+let gymSupport=gym*rate;
+document.getElementById('gymResult').innerHTML=
+"الدعم: "+gymSupport.toFixed(3)+" د.ك | المستفيد يدفع: "+(gym-gymSupport).toFixed(3)+" د.ك";
+
+let meal=parseFloat(document.getElementById('meal').value)||0;
+let mealSupport=Math.min(meal*0.30,40);
+document.getElementById('mealResult').innerHTML=
+"الدعم: "+mealSupport.toFixed(3)+" د.ك | المستفيد يدفع: "+(meal-mealSupport).toFixed(3)+" د.ك";
+}
+</script>
+</body>
+</html>
